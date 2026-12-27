@@ -1,0 +1,52 @@
+[project]
+name = "data-ingestor"
+version = "0.1.0"
+description = "Data Sardines OPC data ingestor scaffold; no ingestion behavior yet."
+readme = "README.md"
+authors = [
+    { name = "bendlikeabamboo", email = "mbalmeo32@gmail.com" }
+]
+requires-python = ">=3.14,<3.15"
+
+[dependency-groups]
+dev = [
+    # format/lint gates
+    "ruff",
+    # types gate
+    "ty",
+    # sca gate
+    "pip-audit",
+    # sast gate
+    "bandit",
+    # tests gate
+    "pytest",
+    # exception ledger parsing and schema validation
+    "pyyaml==6.0.4",
+    "jsonschema",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+# vendored spec-kit scripts and installed standard kit; not project code and must not be reformatted
+extend-exclude = [".specify", ".agents", "scripts/gh_token.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: slow tests excluded by default and run on a schedule with -m slow",
+]
+addopts = "-m 'not slow'"
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]

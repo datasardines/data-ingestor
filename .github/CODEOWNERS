@@ -1,0 +1,26 @@
+# Independent code-owner review for governance, policy, automation, standard,
+# exception, workflow-guide, and agent-script files (VCS-06, VCS-20; see
+# specs/001-ingestor-workflow-bootstrap/contracts/gates.md, Code Ownership Contract).
+#
+# Owner record: the datasardines organization has no Platform Engineering team
+# handle on the host (verified 2026-12-27: `gh api orgs/datasardines/teams`
+# returns no teams). The actual Platform Engineering maintainer owner is
+# @bendlikeabamboo. Replace this handle with the team handle if that team is
+# created on the host; do not reference a non-existent team.
+
+.github/workflows/** @bendlikeabamboo
+.github/branch-protection.md @bendlikeabamboo
+.github/CODEOWNERS @bendlikeabamboo
+.github/scripts/** @bendlikeabamboo
+.github/schemas/** @bendlikeabamboo
+AGENTS.md @bendlikeabamboo
+agents-addendum.md @bendlikeabamboo
+.agents/** @bendlikeabamboo
+.exceptions/** @bendlikeabamboo
+workflows/** @bendlikeabamboo
+scripts/** @bendlikeabamboo
+package.json @bendlikeabamboo
+package-lock.json @bendlikeabamboo
+requirements-ci.txt @bendlikeabamboo
+.kilo/** @bendlikeabamboo
+specs/001-agent-operating-guidelines/** @bendlikeabamboo

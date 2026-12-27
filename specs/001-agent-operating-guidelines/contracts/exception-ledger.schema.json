@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-sardines.example/schemas/exception-ledger.schema.json",
+  "title": "Exception Ledger Entry",
+  "description": "A time-bounded, approved deviation from an AGENTS.md clause or automated gate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "clause_id",
+    "justification",
+    "requested_by",
+    "approved_by",
+    "created",
+    "expires",
+    "remediation_plan",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EXC-[0-9]{4}$",
+      "description": "Unique ledger identifier."
+    },
+    "clause_id": {
+      "type": "string",
+      "pattern": "^(MAINT|AUTO|SEC|PERF|DOCS|VCS|ENF)-[0-9]{2}$|^gate:[a-z0-9-]+$",
+      "description": "Clause ID or gate reference being waived."
+    },
+    "justification": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Why the deviation is necessary."
+    },
+    "requested_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approved_by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Must match the approving authority named in AGENTS.md."
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "expires": {
+      "type": "string",
+      "format": "date",
+      "description": "Finite expiry; gates treat an approved past-expiry entry as expired."
+    },
+    "remediation_plan": {
+      "type": "string",
+      "minLength": 20
+    },
+    "status": {
+      "type": "string",
+      "enum": ["proposed", "approved", "expired", "revoked"]
+    }
+  }
+}

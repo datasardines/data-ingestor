@@ -1,0 +1,16 @@
+{
+  "name": "datasardines-data-ingestor-docs",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "ajv-cli": "5.0.0",
+    "ajv-formats": "3.0.1",
+    "markdownlint-cli2": "0.24.2"
+  },
+  "scripts": {
+    "lint:docs": "markdownlint-cli2 \"AGENTS.md\" \"README.md\" \"agents-addendum.md\" \".github/branch-protection.md\" \"workflows/git/workflow.md\" \".exceptions/README.md\" \".kilo/instructions/agent-git.md\"",
+    "check:docs": "python3 .github/scripts/check-docs.py AGENTS.md workflows/git/workflow.md",
+    "check:ledger": "bash .github/scripts/check-ledger.sh",
+    "check:standards": "./.agents/kit/agent-setup.sh check"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "commit": "1115e1b3f8abb9451a33acec6a60ba0b851251af339eecf74f0f0d10cd32600a",
+  "kit_version": "1.2.0",
+  "mode": "vendored-managed-block",
+  "ref": "v1.2.0",
+  "schema_version": 1,
+  "standard_sha256": "6934f1f56e94bdc35d1ca34b4a95985955432ec2462cc780e2ab8e324c3ccc80",
+  "standard_version": "1.2.0"
+}

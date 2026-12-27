@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kit_files": [
+    "manifest.json",
+    "agent-setup.sh",
+    "agent-setup.py"
+  ],
+  "templates": [
+    "templates/root-agents.md.tmpl",
+    "templates/addendum.md.tmpl"
+  ],
+  "prompts": [
+    {
+      "source": "prompts/agents.init.md",
+      "target": ".kilo/commands/agents.init.md"
+    },
+    {
+      "source": "prompts/agents.addendum.md",
+      "target": ".kilo/commands/agents.addendum.md"
+    },
+    {
+      "source": "prompts/agents.verify.md",
+      "target": ".kilo/commands/agents.verify.md"
+    }
+  ],
+  "install_files": [
+    {
+      "source": "scripts/agent-git-setup.sh",
+      "target": "scripts/agent-git-setup.sh",
+      "strategy": "exact"
+    },
+    {
+      "source": "scripts/gh_token.py",
+      "target": "scripts/gh_token.py",
+      "strategy": "exact"
+    },
+    {
+      "source": ".env.example",
+      "target": ".env.example",
+      "strategy": "augment"
+    }
+  ],
+  "linked_files": [
+    "workflows/git/workflow.md",
+    ".exceptions/README.md",
+    "specs/001-agent-operating-guidelines/contracts/exception-ledger.schema.json"
+  ],
+  "context_budget_bytes": 32768
+}
